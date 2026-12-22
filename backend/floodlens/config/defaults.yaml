@@ -1,0 +1,109 @@
+aoi:
+  max_area_km2: 2500
+  buffer_km: 5
+
+river:
+  grid_step_deg: 0.05
+  search_year_offset: 1
+  near_peak_ratio: 0.9
+  min_mean_discharge: 0.5
+  snap_km: 7
+
+climatology:
+  start_year: 1984
+  model: consolidated_v4
+  min_days_per_year: 330
+  min_years: 12
+  return_periods: [2, 5, 10, 20, 50, 100]
+  bootstrap: 300
+  max_abs_shape: 0.5
+
+forecast:
+  days: 30
+  history_days: 120
+
+scenarios:
+  design_return_periods: [10, 100]
+
+terrain:
+  resolution_m: 30
+  burn_depth_m: 12
+  channel_threshold_km2: 25
+  reference: main_stem
+  water_level_window_m: 600
+
+rating:
+  max_stage_m: 15
+  step_m: 0.1
+  manning_n: 0.06
+  min_slope: 0.00002
+  bathymetry_correction: true
+
+inundation:
+  depth_classes: [0.0, 0.5, 1.5]
+  min_depth_m: 0.05
+  min_patch_cells: 6
+  simplify_m: 12
+  band_step_m: 0.5
+
+exposure:
+  point_buffer_m: 10
+  min_depth_m: 0.1
+  building_occupancy: 3.2
+  population_year: 2025
+  population_dataset: G2_CN_POP_R25A_100m
+  population_max_download_mb: 900
+  facilities:
+    hospital: ["amenity=hospital", "healthcare=hospital"]
+    clinic: ["amenity=clinic", "amenity=doctors", "healthcare=clinic", "healthcare=centre"]
+    school: ["amenity=school", "amenity=college", "amenity=university"]
+    kindergarten: ["amenity=kindergarten"]
+    fire_station: ["amenity=fire_station"]
+    police: ["amenity=police"]
+    substation: ["power=substation", "power=plant"]
+    water_works: ["man_made=water_works", "man_made=wastewater_plant", "man_made=pumping_station"]
+
+access:
+  h3_resolution: 8
+  blocked_depth_m: 0.3
+  sample_spacing_m: 15
+  slower_factor: 2.0
+  max_snap_m: 1500
+  bridges_passable: true
+  default_speed_kph:
+    motorway: 100
+    trunk: 80
+    primary: 60
+    secondary: 50
+    tertiary: 45
+    unclassified: 40
+    residential: 30
+    living_street: 15
+    service: 20
+
+confidence:
+  dem_vertical_error_m: 4
+  high_score: 7
+  medium_score: 4
+
+warnings:
+  languages: [en, ru, kk]
+
+sources:
+  glofas_url: https://flood-api.open-meteo.com/v1/flood
+  geocoding_url: https://geocoding-api.open-meteo.com/v1/search
+  dem_url: https://copernicus-dem-30m.s3.amazonaws.com
+  worldpop_url: https://hub.worldpop.org/rest/data/pop
+  overpass_urls:
+    - https://overpass-api.de/api/interpreter
+    - https://overpass.openstreetmap.fr/api/interpreter
+    - https://overpass.kumi.systems/api/interpreter
+    - https://overpass.private.coffee/api/interpreter
+  overpass_timeout_s: 90
+  stac_url: https://earth-search.aws.element84.com/v1/search
+
+cache_ttl_hours:
+  forecast: 3
+  reanalysis: 720
+  osm: 336
+  static: 87600
